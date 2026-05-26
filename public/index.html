@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة الرخص</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-glow glow-a"></div>
+    <div class="page-glow glow-b"></div>
+
+    <main class="dashboard-shell">
+      <aside class="sidebar glass-card">
+        <div class="brand-card">
+          <div class="brand-mark">PP</div>
+          <div>
+            <strong id="sidebarTitle">productprotection</strong>
+            <p>لوحة الإدارة</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-item is-active" data-view="dashboard">
+            <span class="nav-icon">H</span>
+            <span>لوحة التحكم</span>
+          </button>
+          <button class="nav-item" data-view="products">
+            <span class="nav-icon">P</span>
+            <span>المنتجات</span>
+          </button>
+          <button class="nav-item" data-view="licenses">
+            <span class="nav-icon">L</span>
+            <span>التراخيص</span>
+          </button>
+          <button class="nav-item" data-view="codes">
+            <span class="nav-icon">C</span>
+            <span>الأكواد</span>
+          </button>
+          <button class="nav-item" data-view="obfuscate">
+            <span class="nav-icon">O</span>
+            <span>التشفير</span>
+          </button>
+          <button class="nav-item" data-view="settings">
+            <span class="nav-icon">S</span>
+            <span>الإعدادات</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="footer-chip">
+            <span>الرابط</span>
+            <code id="verifyUrlPreview">جار التحميل...</code>
+          </div>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar glass-card">
+          <div class="topbar-left">
+            <span class="eyebrow">productprotection</span>
+            <h1 id="siteTitle">لوحة الرخص</h1>
+          </div>
+
+          <div class="topbar-actions">
+            <button id="saveAllBtn" class="btn btn-primary">حفظ</button>
+            <button id="reloadBtn" class="btn btn-muted">تحديث</button>
+          </div>
+        </header>
+
+        <section class="view is-active" id="view-dashboard">
+          <div class="stats-grid">
+            <article class="stat-card glass-card">
+              <span class="stat-label">المنتجات</span>
+              <strong id="productsCount">0</strong>
+            </article>
+            <article class="stat-card glass-card">
+              <span class="stat-label">التراخيص</span>
+              <strong id="licensesCount">0</strong>
+            </article>
+            <article class="stat-card glass-card">
+              <span class="stat-label">الرابط النشط</span>
+              <strong id="dashboardPort">/verify</strong>
+            </article>
+          </div>
+
+          <section class="panel-grid">
+            <article class="glass-card hero-panel">
+              <div>
+                <p class="eyebrow">Control Center</p>
+                <h2>واجهة حماية منتجات فخمة وسريعة</h2>
+                <p class="panel-text">
+                  تحكم بالمنتجات والتراخيص وولّد الكود الجاهز للنسخ من نفس الواجهة بنفس أسلوب الصورة.
+                </p>
+              </div>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-open-modal="product">إضافة منتج</button>
+                <button class="btn btn-muted" data-open-modal="license">إضافة ترخيص</button>
+              </div>
+            </article>
+
+            <article class="glass-card quick-panel">
+              <div class="section-head">
+                <h2>آخر حالة</h2>
+                <span class="pill">Live</span>
+              </div>
+              <div id="dashboardActivity" class="activity-box">
+                لا يوجد نشاط بعد
+              </div>
+            </article>
+          </section>
+        </section>
+
+        <section class="view" id="view-products">
+          <div class="section-head page-head">
+            <div>
+              <p class="eyebrow">Products</p>
+              <h2>المنتجات</h2>
+            </div>
+            <button class="btn btn-muted" data-open-modal="product">إضافة منتج</button>
+          </div>
+
+          <section class="glass-card content-panel">
+            <div id="productsEmpty" class="empty-state">
+              <div class="empty-icon">[]</div>
+              <strong>لا توجد منتجات</strong>
+              <p>ابدأ بإضافة منتج جديد</p>
+            </div>
+            <div id="productsList" class="cards-list hidden"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-licenses">
+          <div class="section-head page-head">
+            <div>
+              <p class="eyebrow">Licenses</p>
+              <h2>التراخيص</h2>
+            </div>
+            <button class="btn btn-muted" data-open-modal="license">إضافة ترخيص</button>
+          </div>
+
+          <section class="glass-card content-panel">
+            <div id="licensesEmpty" class="empty-state">
+              <div class="empty-icon">KEY</div>
+              <strong>لا توجد تراخيص</strong>
+              <p>ابدأ بإنشاء رخصة جديدة</p>
+            </div>
+            <div id="licensesList" class="cards-list hidden"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-codes">
+          <div class="section-head page-head">
+            <div>
+              <p class="eyebrow">Code Generator</p>
+              <h2>الأكواد</h2>
+            </div>
+          </div>
+
+          <section class="code-layout">
+            <article class="glass-card content-panel">
+              <div class="inline-fields">
+                <label class="field">
+                  <span>نوع الكود</span>
+                  <select id="templateTypeInput">
+                    <option value="node">Node.js</option>
+                    <option value="lua">FiveM / Lua</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Product ID</span>
+                  <input id="templateProductIdInput" type="text" placeholder="product_demo" />
+                </label>
+              </div>
+
+              <div class="inline-fields">
+                <label class="field">
+                  <span>License Key</span>
+                  <input id="templateLicenseKeyInput" type="text" placeholder="LICENSE-DEMO-123" />
+                </label>
+                <label class="field">
+                  <span>Webhook</span>
+                  <input id="templateWebhookInput" type="text" placeholder="اختياري" />
+                </label>
+              </div>
+
+              <div class="hero-actions">
+                <button id="generateBtn" class="btn btn-primary">تحديث الكود</button>
+                <button id="copyCodeBtn" class="btn btn-muted">نسخ الكود</button>
+              </div>
+            </article>
+
+            <article class="glass-card content-panel code-panel">
+              <pre class="code-box"><code id="codeOutput"></code></pre>
+            </article>
+          </section>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="section-head page-head">
+            <div>
+              <p class="eyebrow">Settings</p>
+              <h2>الإعدادات</h2>
+            </div>
+          </div>
+
+          <section class="glass-card content-panel settings-panel">
+            <div class="inline-fields">
+              <label class="field">
+                <span>عنوان اللوحة</span>
+                <input id="siteTitleInput" type="text" placeholder="لوحة الرخص" />
+              </label>
+              <label class="field">
+                <span>Product ID افتراضي</span>
+                <input id="defaultProductIdInput" type="text" placeholder="product_demo" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Webhook افتراضي</span>
+              <input id="defaultWebhookInput" type="text" placeholder="https://discord.com/api/webhooks/..." />
+            </label>
+
+            <div class="info-box">
+              <span>رابط التحقق الحالي</span>
+              <code id="verifyUrlPreviewSettings">جار التحميل...</code>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="view-obfuscate">
+          <div class="section-head page-head">
+            <div>
+              <p class="eyebrow">Code Obfuscator</p>
+              <h2>التشفير</h2>
+            </div>
+          </div>
+
+          <section class="obfuscator-layout">
+            <article class="glass-card content-panel">
+              <div class="inline-fields">
+                <label class="field">
+                  <span>نوع الكود</span>
+                  <select id="obfuscationLanguageInput">
+                    <option value="javascript">JavaScript</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>مستوى التشفير</span>
+                  <select id="obfuscationLevelInput">
+                    <option value="balanced">متوازن</option>
+                    <option value="strong">قوي</option>
+                    <option value="extreme" selected>قوي جداً</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="field">
+                <span>الكود الأصلي</span>
+                <textarea id="obfuscationInput" class="code-textarea" placeholder="ضع كود JavaScript هنا ثم اضغط تشفير..."></textarea>
+              </label>
+
+              <div class="hero-actions">
+                <button id="obfuscateBtn" class="btn btn-primary">تشفير</button>
+                <button id="copyObfuscatedBtn" class="btn btn-muted">نسخ الناتج</button>
+                <button id="clearObfuscationBtn" class="btn btn-muted">مسح</button>
+              </div>
+
+              <div class="info-box">
+                <span>معلومات</span>
+                <code id="obfuscationStats">يدعم حالياً JavaScript فقط داخل اللوحة.</code>
+              </div>
+            </article>
+
+            <article class="glass-card content-panel code-panel">
+              <pre class="code-box"><code id="obfuscationOutput"></code></pre>
+            </article>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <div id="productModal" class="modal hidden">
+      <div class="modal-overlay" data-close-modal="product"></div>
+      <div class="modal-card">
+        <div class="modal-head">
+          <button class="modal-close" data-close-modal="product">x</button>
+          <div>
+            <h3 id="productModalTitle">إضافة منتج</h3>
+            <p id="productModalSubtitle">أنشئ منتجاً جديداً داخل لوحة الحماية</p>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>اسم المنتج</span>
+          <input id="productNameInput" type="text" placeholder="product" />
+        </label>
+
+        <input id="productIdInput" type="hidden" />
+
+        <div class="inline-fields">
+          <label class="field">
+            <span>الحالة</span>
+            <select id="productStatusInput">
+              <option value="active">active</option>
+              <option value="inactive">inactive</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>ملاحظات</span>
+          <input id="productNotesInput" type="text" placeholder="ملاحظات سريعة" />
+        </label>
+
+        <button id="addProductBtn" class="btn btn-primary btn-block">إضافة منتج</button>
+      </div>
+    </div>
+
+    <div id="licenseModal" class="modal hidden">
+      <div class="modal-overlay" data-close-modal="license"></div>
+      <div class="modal-card modal-card-wide">
+        <div class="modal-head">
+          <button class="modal-close" data-close-modal="license">x</button>
+          <div>
+            <h3 id="licenseModalTitle">إضافة ترخيص</h3>
+            <p id="licenseModalSubtitle">اربط الرخصة بمنتج وحدد الـ IP إذا رغبت</p>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>المنتج</span>
+          <select id="licenseProductIdInput">
+            <option value="">اختر المنتج...</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>اسم الترخيص</span>
+          <input id="licenseOwnerInput" type="text" placeholder="اسم العميل أو وصف الترخيص" />
+        </label>
+
+        <div class="license-key-row">
+          <label class="field field-grow">
+            <span>الرخصة</span>
+            <input id="licenseKeyInput" type="text" placeholder="LIC-XXXXXXXX" />
+          </label>
+          <button id="randomLicenseBtn" class="btn btn-muted btn-square" type="button">R</button>
+        </div>
+
+        <div class="inline-fields">
+          <label class="field">
+            <span>تاريخ الانتهاء</span>
+            <input id="licenseExpiresInput" type="date" />
+          </label>
+          <label class="field">
+            <span>عنوان IP</span>
+            <input id="licenseIpInput" type="text" placeholder="127.0.0.1" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>ملاحظات</span>
+          <input id="licenseNotesInput" type="text" placeholder="اختياري" />
+        </label>
+
+        <div class="info-box">
+          <span>حالة الترخيص</span>
+          <code>سيتم إنشاء الترخيص كـ active ويمكنك لاحقاً إيقافه أو تشغيله من بطاقة الترخيص.</code>
+        </div>
+
+        <button id="addLicenseBtn" class="btn btn-primary btn-block">إضافة ترخيص</button>
+      </div>
+    </div>
+
+    <div id="productInfoModal" class="modal hidden">
+      <div class="modal-overlay" data-close-modal="product-info"></div>
+      <div class="modal-card">
+        <div class="modal-head">
+          <button class="modal-close" data-close-modal="product-info">x</button>
+          <div>
+            <h3>معلومات المنتج</h3>
+            <p id="productInfoName">اسم المنتج</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <span>معرف المنتج</span>
+          <code id="productInfoId">-</code>
+        </div>
+
+        <div class="hero-actions">
+          <button id="copyProductIdBtn" class="btn btn-primary">نسخ المعرف</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

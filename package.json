@@ -1,0 +1,13 @@
+{
+  "name": "license-control-panel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local license verification panel with code generator.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "javascript-obfuscator": "^5.4.3"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "settings": {
+    "siteTitle": "لوحة الرخص",
+    "defaultWebhook": "",
+    "defaultProductId": "199a4afb-5423-40bb-b9c6-1bf3042fe887"
+  },
+  "products": [
+    {
+      "id": "199a4afb-5423-40bb-b9c6-1bf3042fe887",
+      "name": "بوت سيستم",
+      "status": "active",
+      "notes": "منتج بوت سيستم"
+    }
+  ],
+  "licenses": [
+    {
+      "key": "LIC-BOTSYS-8Q4M2K",
+      "productId": "199a4afb-5423-40bb-b9c6-1bf3042fe887",
+      "boundIp": "89.190.158.98",
+      "owner": "حجي علاس",
+      "status": "active",
+      "notes": "رخصة بوت سيستم",
+      "expiresAt": ""
+    }
+  ]
+}
